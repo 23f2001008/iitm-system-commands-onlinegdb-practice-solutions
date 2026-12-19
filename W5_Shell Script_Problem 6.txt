@@ -1,0 +1,22 @@
+#!/bin/bash
+read n #
+if (( n <= 0 )); then #
+  echo "Not Strong Number" #
+  exit 0 #
+fi #
+tmp=$n #
+sum=0 #
+while (( tmp > 0 )); do #
+  d=$(( tmp % 10 )) #
+  f=1 #
+  for (( i=2; i<=d; i++ )); do #
+    f=$(( f * i )) #
+  done #
+  sum=$(( sum + f )) #
+  tmp=$(( tmp / 10 )) #
+done #
+if (( sum == n )); then #
+  echo "Strong Number" #
+else #
+  echo "Not Strong Number" #
+fi #

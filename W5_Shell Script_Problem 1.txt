@@ -1,0 +1,15 @@
+#!/bin/bash
+read marks #
+if [ "$marks" -lt 0 ] || [ "$marks" -gt 100 ]; then #
+  echo "Invalid Marks" #
+elif [ "$marks" -ge 90 ]; then #
+  echo "A" #
+elif [ "$marks" -ge 75 ]; then #
+  echo "B" #
+elif [ "$marks" -ge 60 ]; then #
+  echo "C" #
+elif [ "$marks" -ge 40 ]; then #
+  echo "D" #
+else #
+  echo "F" #
+fi #

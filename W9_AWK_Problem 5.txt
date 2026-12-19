@@ -1,0 +1,19 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    print "Server\tRequests\tSuccessful\tFailed\tFailure_Percentage" #
+  } #
+  $2 ~ /^[0-9]+$/ { #
+    pct = ($4 / $2) * 100 #
+    printf "%s\t%s\t%s\t%s\t%.2f%%\n", $1, $2, $3, $4, pct #
+    tot_req += $2 #
+    tot_fail += $4 #
+  } #
+  END { #
+    overall = (tot_req > 0 ? (tot_fail / tot_req) * 100 : 0) #
+    printf "\nTotal Requests: %d\nTotal Failed: %d\nOverall Failure Percentage: %.2f%%\n", tot_req, tot_fail, overall #
+  } #
+  ' traffic.log > traffic_report.txt #
+) #

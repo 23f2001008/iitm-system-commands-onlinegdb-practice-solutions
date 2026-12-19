@@ -1,0 +1,10 @@
+#!/bin/bash
+( #
+  cd Workspace/files || exit 1 #
+  ls report[0-9].txt | sort > ../reports.txt #
+  ls *[A-Z].csv | sort > ../csv_files.txt #
+  ls *.png | sort | head -n 2 > ../first_two_images.txt #
+  ls *.conf | sort | tail -n 1 > ../last_config.txt #
+  ls *.log | sort > ../all_logs.txt #
+  ls *.txt | wc -l > ../txt_count.txt #
+) #

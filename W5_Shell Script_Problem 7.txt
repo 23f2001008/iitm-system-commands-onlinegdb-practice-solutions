@@ -1,0 +1,10 @@
+#!/bin/bash
+read t #
+for (( i=0; i<t; i++ )); do #
+  IFS= read -r pw #
+  if [[ ${#pw} -ge 8 && "$pw" =~ [[:upper:]] && "$pw" =~ [[:lower:]] && "$pw" =~ [[:digit:]] ]]; then #
+    echo "Valid Password" #
+  else #
+    echo "Invalid Password" #
+  fi #
+done #

@@ -1,0 +1,17 @@
+#!/bin/bash
+declare -A salaries=( #
+  ["Rahul"]=45000 #
+  ["Amit"]=52000 #
+  ["Neha"]=48000 #
+  ["Sneha"]=60000 #
+  ["Karan"]=43000 #
+) #
+
+read emp_name #
+emp_name=${emp_name%$'\r'} #
+
+if [[ -n "$emp_name" && -n "${salaries[$emp_name]}" ]]; then #
+  echo "Salary: ${salaries[$emp_name]}" #
+else #
+  echo "Employee Not Found" #
+fi #

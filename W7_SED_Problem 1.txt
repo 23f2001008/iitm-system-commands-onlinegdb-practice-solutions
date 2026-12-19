@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/Python/Linux/g' report.txt > updated_course.txt #
+  sed '/ABSENT/d' report.txt > no_absent.txt #
+  sed '0,/Pending/s/Pending/Completed/' report.txt > first_only.txt #
+  sed -n '/^Student:/p' report.txt > student_names.txt #
+  sed -e 's/Python/Linux/g' -e '/ABSENT/d' -e 's/Pending/Completed/g' report.txt > final_report.txt #
+) #

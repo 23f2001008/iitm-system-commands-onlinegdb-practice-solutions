@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/PORT=8080/PORT=80/g' server.conf > production_port.conf #
+  sed '/^#/d' server.conf > no_comments.conf #
+  sed 's/LOGGING=OFF/LOGGING=ON/g' server.conf > enable_logging.conf #
+  sed -e 's/MODE=DEVELOPMENT/MODE=PRODUCTION/g' -e '/MODE=PRODUCTION/a BACKUP=ENABLED' server.conf > production_server.conf #
+  sed -e '/^#/d' -e 's/PORT=8080/PORT=80/g' -e 's/LOGGING=OFF/LOGGING=ON/g' -e 's/MODE=DEVELOPMENT/MODE=PRODUCTION/g' -e '/MODE=PRODUCTION/a BACKUP=ENABLED' server.conf > final_server.conf #
+) #

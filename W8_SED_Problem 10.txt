@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed '=' schedule.txt | sed 'N;s/\n/ /' > numbered_schedule.txt #
+  sed '1i *** Weekly Server Maintenance Schedule ***' schedule.txt > maintenance_notice.txt #
+  sed '/Database Server/a Take Backup Before Maintenance' schedule.txt > backup_notice.txt #
+  sed -n '5,11p' schedule.txt > critical_servers.txt #
+  sed '=' schedule.txt | sed 'N;s/\n/ /' | sed -e '1i *** Weekly Server Maintenance Schedule ***' -e '/Database Server/a Take Backup Before Maintenance' > final_schedule.txt #
+) #

@@ -1,0 +1,5 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk -F',' 'NR > 1 && ($4 + 0 >= 60000) { print $1, $2, $4 }' employees.txt > high_salary.txt #
+) #

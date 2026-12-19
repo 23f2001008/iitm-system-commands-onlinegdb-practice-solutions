@@ -1,0 +1,14 @@
+#!/bin/bash
+secret=25 #
+while read g || [ -n "$g" ]; do #
+  g=${g%$'\r'} #
+  [ -z "$g" ] && continue #
+  if (( g < secret )); then #
+    echo "Too Small" #
+  elif (( g > secret )); then #
+    echo "Too Large" #
+  else #
+    echo "Correct Guess" #
+    break #
+  fi #
+done #

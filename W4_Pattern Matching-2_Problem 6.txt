@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  grep -E '^[A-Z]{2}[0-9]{2}[A-Z][0-9]{3} ' students.txt > valid_roll_numbers.txt #
+  grep -E '^[A-Z]{2}[0-9]{2}[A-Z][0-9]{3} ' students.txt | grep -Ev '^[A-Z]{2}[0-9]{2}[A-Z][0-9]{3} [6-9][0-9]{9} ' > invalid_phone_numbers.txt #
+  grep -E '@iitm\.ac\.in$' students.txt | sort > iitm_students.txt #
+  cut -d' ' -f3 students.txt | sort | uniq -d > duplicate_emails.txt #
+  grep -Ec '^[A-Z]{2}[0-9]{2}[A-Z][0-9]{3} [6-9][0-9]{9} [^ ]+@iitm\.ac\.in$' students.txt > valid_iitm_student_count.txt #
+) #

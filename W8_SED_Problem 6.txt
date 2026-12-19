@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/ERROR/WARNING/g' server.log > warning_log.txt #
+  sed '/DEBUG/d' server.log > no_debug.txt #
+  sed -n '/^CLIENT:/p' server.log > client_requests.txt #
+  sed '0,/LOGIN FAILED/s/LOGIN FAILED/LOGIN SUCCESS/' server.log > first_login_fixed.txt #
+  sed -e '/DEBUG/d' -e 's/ERROR/WARNING/g' -e 's/LOGIN FAILED/LOGIN SUCCESS/g' server.log > clean_server.log #
+) #

@@ -1,0 +1,20 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    FS = "," #
+    print "Roll_No\tName\tTotal\tAverage" #
+  } #
+  NR > 1 { #
+    total = $3 + $4 + $5 #
+    avg = total / 3 #
+    printf "%s\t%s\t%d\t%.2f\n", $1, $2, total, avg #
+    class_total += total #
+    count++ #
+  } #
+  END { #
+    printf "\nClass Average: %.2f\n", (count > 0 ? class_total / count : 0) #
+  } #
+  ' marks.csv > marks_summary.txt #
+) #

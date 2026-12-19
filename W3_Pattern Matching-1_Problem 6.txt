@@ -1,0 +1,10 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  ls Semester*/Week1/*.txt | sort > week1_assignments.txt #
+  ls Semester*/Week2/*.pdf | sort > week2_notes.txt #
+  ls Semester*/Week*/assignment*.txt | sort | head -n 4 > first_four_assignments.txt #
+  ls Semester*/Week*/assignment*.txt | sort | tail -n 3 > last_three_assignments.txt #
+  ls Semester*/Week*/assignment*.txt | wc -l > assignment_count.txt #
+  [ -d Reports ] && echo "Report directory is available" > status.txt || echo "Report directory is missing" > status.txt #
+) #

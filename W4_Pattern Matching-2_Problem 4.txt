@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  grep -E '^CS[0-9]{3}$' courses.txt > cs_courses.txt #
+  grep -E '^[A-Z]{2}[0-9]{3}$' courses.txt > valid_courses.txt #
+  grep -Ev '^[A-Z]{2}[0-9]{3}$' courses.txt > invalid_courses.txt #
+  grep -E '^(EE|MA)[0-9]{3}$' courses.txt > ee_or_ma.txt #
+  grep -Ec '^[A-Z]{2}[0-9]{3}$' courses.txt > valid_course_count.txt #
+) #

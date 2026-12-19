@@ -1,0 +1,19 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    print "Delivery_ID City Expected_Days Actual_Days Delay_Days" #
+  } #
+  $3 ~ /^[0-9]+$/ && $4 ~ /^[0-9]+$/ && ($4 + 0 > $3 + 0) { #
+    delay = $4 - $3 #
+    print $1, $2, $3, $4, delay #
+    count++ #
+    total_delay += delay #
+  } #
+  END { #
+    avg = (count > 0 ? total_delay / count : 0) #
+    printf "Delayed Deliveries: %d\nAverage Delay: %.2f days\n", count + 0, avg #
+  } #
+  ' deliveries.txt > delayed_report.txt #
+) #

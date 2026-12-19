@@ -1,0 +1,13 @@
+#!/bin/bash
+read n #
+rev=0 #
+sign="" #
+if (( n < 0 )); then #
+  sign="-" #
+  n=$(( -n )) #
+fi #
+while (( n > 0 )); do #
+  rev=$(( rev * 10 + n % 10 )) #
+  n=$(( n / 10 )) #
+done #
+echo "${sign}${rev}" #

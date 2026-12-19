@@ -1,0 +1,7 @@
+#!/bin/bash
+cp Workspace/source/*.csv Workspace/backup/ #
+cp Workspace/source/report[0-9].txt Workspace/reports/ #
+mv Workspace/source/temp[0-9].tmp Workspace/archive/ #
+mv Workspace/source/image[0-9].png Workspace/images/ #
+echo "Migration Completed" >> Workspace/source/notes.md #
+chmod 640 Workspace/reports/report*.txt #

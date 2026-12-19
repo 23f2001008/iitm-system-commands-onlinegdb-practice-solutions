@@ -1,0 +1,10 @@
+#!/bin/bash
+read u #
+if (( u <= 100 )); then #
+  bill=$(( u * 5 )) #
+elif (( u <= 200 )); then #
+  bill=$(( 100 * 5 + (u - 100) * 7 )) #
+else #
+  bill=$(( 100 * 5 + 100 * 7 + (u - 200) * 10 )) #
+fi #
+echo "$bill" #

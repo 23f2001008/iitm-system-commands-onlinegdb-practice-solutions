@@ -1,0 +1,10 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  OCT='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])' #
+  grep -E "^10(\.$OCT){3}$" ip_addresses.txt | sort > class_a.txt #
+  grep -E "^(10(\.$OCT){3}|172\.(1[6-9]|2[0-9]|3[0-1])(\.$OCT){2}|192\.168(\.$OCT){2})$" ip_addresses.txt | sort -u > private_ips.txt #
+  grep -E '^127\.0\.0\.1$' ip_addresses.txt > localhost.txt #
+  grep -Ev "^$OCT(\.$OCT){3}$" ip_addresses.txt > invalid_ips.txt #
+  wc -l < private_ips.txt > private_ip_count.txt #
+) #

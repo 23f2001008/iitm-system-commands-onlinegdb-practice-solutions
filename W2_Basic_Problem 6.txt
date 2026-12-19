@@ -1,0 +1,9 @@
+#!/bin/bash
+mkdir -p CompanyServer/{scripts,shortcuts} #
+echo "Deploy Application" > CompanyServer/scripts/deploy.sh #
+echo "Deployment Scripts Repository" > CompanyServer/README.txt #
+chmod 755 CompanyServer/scripts/deploy.sh #
+chmod 644 CompanyServer/README.txt #
+ln -sf ../scripts/deploy.sh CompanyServer/shortcuts/dev_deploy.sh #
+ln -sf ../scripts/deploy.sh CompanyServer/shortcuts/qa_deploy.sh #
+ln -sf ../scripts/deploy.sh CompanyServer/shortcuts/prod_deploy.sh #

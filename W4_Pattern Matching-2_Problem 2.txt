@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  grep ',HR,' employees.txt > hr_employees.txt #
+  grep '^EMP10[0-9],' employees.txt > employee_10x.txt #
+  grep -E '^([^,]+,){3}M' employees.txt > cities_start_m.txt #
+  grep -E ',[89][0-9]{4}$' employees.txt > high_salary.txt #
+  grep -c ',HR,' employees.txt > hr_count.txt #
+) #

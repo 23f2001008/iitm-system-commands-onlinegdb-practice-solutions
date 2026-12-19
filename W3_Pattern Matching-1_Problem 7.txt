@@ -1,0 +1,10 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  ls Server*/logs/access*.log | sort > access_logs.txt #
+  ls Server*/config/*.conf | sort > config_files.txt #
+  ls Server*/logs/*.log | sort | head -n 5 > first_five_logs.txt #
+  ls Server*/backup/*.bak | sort | tail -n 3 > last_three_backups.txt #
+  ls Server*/backup/*.bak | wc -l > backup_count.txt #
+  [ -d Reports ] && echo "Monitoring Ready" > server_status.txt || echo "Monitoring Failed" > server_status.txt #
+) #

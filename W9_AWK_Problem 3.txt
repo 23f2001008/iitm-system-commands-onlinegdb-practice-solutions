@@ -1,0 +1,13 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    FS = "," #
+    print "Product_ID Product_Name Quantity Reorder_Level" #
+  } #
+  NR > 1 && ($4 + 0 <= $5 + 0) { #
+    print $1, $2, $4, $5 #
+  } #
+  ' inventory.csv > restock.txt #
+) #

@@ -1,0 +1,11 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/ENV=development/ENV=production/g' app.conf > production_mode.conf #
+  sed '/^#/d' app.conf > comments_removed.conf #
+  sed 's/TIMEOUT=30/TIMEOUT=60/g' app.conf > timeout_updated.conf #
+  sed 's/LOG_LEVEL=DEBUG/LOG_LEVEL=INFO/g' app.conf > logging_enabled.conf #
+  sed '/PORT=8080/i SSL=ENABLED' app.conf > ssl_enabled.conf #
+  sed '/DATABASE=mysql/a BACKUP=DAILY' app.conf > backup_added.conf #
+  sed '/^CACHE=ON$/c CACHE=OFF' app.conf > cache_disabled.conf #
+) #

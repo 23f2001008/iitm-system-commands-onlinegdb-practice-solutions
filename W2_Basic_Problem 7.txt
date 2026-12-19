@@ -1,0 +1,7 @@
+#!/bin/bash
+mkdir -p HospitalArchive/{master_records,emergency} #
+touch HospitalArchive/master_records/patient{1..3}.txt #
+ln -f HospitalArchive/master_records/patient{1..3}.txt HospitalArchive/emergency/ #
+echo "Emergency Department Access" > HospitalArchive/instructions.txt #
+chmod 600 HospitalArchive/master_records/patient{1..3}.txt #
+chmod 644 HospitalArchive/instructions.txt #

@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  grep -iw 'ERROR' application.log > error_messages.txt #
+  grep -vw 'DEBUG' application.log > without_debug.txt #
+  grep -nw 'WARNING' application.log > warning_lines.txt #
+  grep -cw 'INFO' application.log > info_count.txt #
+  grep '^Session[0-9]:' application.log > session_logs.txt #
+) #

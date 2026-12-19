@@ -1,0 +1,21 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    FS = "," #
+    print "Movie_ID Movie_Name Genre Rating" #
+  } #
+  NR > 1 { #
+    count++ #
+    sum += $4 #
+    if ($4 + 0 >= 4.5) { #
+      print $1, $2, $3, $4 #
+    } #
+  } #
+  END { #
+    avg = (count > 0 ? sum / count : 0) #
+    printf "Total Movies: %d\nAverage Rating: %.2f\n", count + 0, avg #
+  } #
+  ' ratings.csv > top_rated.txt #
+) #

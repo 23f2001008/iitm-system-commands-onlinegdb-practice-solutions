@@ -1,0 +1,8 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/Salary=50000/Salary=55000/g' employees.txt > salary_updated.txt #
+  sed '/^[[:space:]]*$/d' employees.txt > no_blank_lines.txt #
+  sed 's/Department=Support/Department=Technical Support/g' employees.txt > department_updated.txt #
+  sed -n '/^EmployeeID=/p' employees.txt > employee_ids.txt #
+) #

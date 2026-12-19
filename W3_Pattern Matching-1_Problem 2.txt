@@ -1,0 +1,10 @@
+#!/bin/bash
+cp Workspace/source/report[1-5].txt Workspace/reports/ #
+mv Workspace/source/data[A-C].csv Workspace/backup/ #
+mv Workspace/source/log[0-9].log Workspace/logs/ #
+cp Workspace/source/*.conf Workspace/configs/ #
+ln -sf ../reports/report5.txt Workspace/links/latest_report.txt #
+ln -f Workspace/source/README Workspace/backup/README_backup #
+echo "Server Ready" >> Workspace/source/notes.md #
+chmod 640 Workspace/reports/* #
+chmod 644 Workspace/configs/* #

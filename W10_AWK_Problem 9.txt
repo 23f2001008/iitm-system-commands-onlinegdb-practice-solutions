@@ -1,0 +1,19 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    FS = "," #
+    print "Appointment_ID Patient_Name Doctor Waiting_Minutes" #
+  } #
+  NR > 1 && ($4 + 0 > 30) { #
+    print $1, $2, $3, $4 #
+    count++ #
+    total_wait += $4 #
+  } #
+  END { #
+    avg = (count > 0 ? total_wait / count : 0) #
+    printf "Total Long-Wait Appointments: %d\nAverage Waiting Time: %.2f minutes\n", count + 0, avg #
+  } #
+  ' appointments.csv > long_wait.txt #
+) #

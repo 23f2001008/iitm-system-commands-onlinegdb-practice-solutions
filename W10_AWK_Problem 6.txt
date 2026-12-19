@@ -1,0 +1,18 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  awk ' #
+  BEGIN { #
+    FS = "," #
+    print "Transaction_ID Account Amount Risk" #
+  } #
+  NR > 1 && (($4 + 0 >= 50000) || ($5 == "FAILED")) { #
+    print $1, $2, $4, "HIGH" #
+    count++ #
+    total += $4 #
+  } #
+  END { #
+    printf "Total High-Risk Transactions: %d\nTotal High-Risk Amount: %d\n", count + 0, total + 0 #
+  } #
+  ' transactions.csv > risk_report.txt #
+) #

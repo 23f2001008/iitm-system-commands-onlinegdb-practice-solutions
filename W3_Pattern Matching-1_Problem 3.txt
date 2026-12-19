@@ -1,0 +1,9 @@
+#!/bin/bash
+cp Workspace/source/report[0-9A-Z].txt Workspace/reports/ #
+mv Workspace/source/data[A-Z].csv Workspace/backup/ #
+mv Workspace/source/image[0-9].png Workspace/images/ #
+cp Workspace/source/*.conf Workspace/configs/ #
+ln -sf ../configs/config-dev.conf Workspace/links/latest_config.conf #
+ln -f Workspace/source/README Workspace/backup/README_backup #
+echo "Cleanup Completed" >> Workspace/source/notes.md #
+chmod 644 Workspace/configs/* #

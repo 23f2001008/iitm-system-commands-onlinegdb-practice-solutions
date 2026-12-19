@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/^ENV=.*/ENV=production/' app.conf > production.conf #
+  sed '/^#/d' app.conf > comments_removed.conf #
+  sed -n '/\[Database\]/,/\[Logging\]/p' app.conf > database_section.txt #
+  sed 's/^TIMEOUT=.*/TIMEOUT=60/' app.conf > timeout_updated.conf #
+  sed -e '/^#/d' -e 's/^ENV=.*/ENV=production/' -e 's/^TIMEOUT=.*/TIMEOUT=60/' app.conf > deployment.conf #
+) #

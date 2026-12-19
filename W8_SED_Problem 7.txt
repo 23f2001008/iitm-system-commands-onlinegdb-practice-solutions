@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed 's/WAITLISTED/CONFIRMED/g' registrations.txt > confirmed_list.txt #
+  sed '/CANCELLED/d' registrations.txt > without_cancelled.txt #
+  sed -n '/^Participant:/p' registrations.txt > participant_names.txt #
+  sed '1i === Tech Conference 2026 Registration List ===' registrations.txt > header_added.txt #
+  sed -e '1i === Tech Conference 2026 Registration List ===' -e 's/WAITLISTED/CONFIRMED/g' -e '/CANCELLED/d' registrations.txt > final_registrations.txt #
+) #

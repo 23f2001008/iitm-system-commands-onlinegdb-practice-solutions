@@ -1,0 +1,9 @@
+#!/bin/bash
+( #
+  cd Workspace || exit 1 #
+  sed "/Category: Main Course/a Today's Special Available" menu.txt > special_menu.txt #
+  sed '/^Status: Closed$/c Status: Open' menu.txt > updated_notice.txt #
+  sed '/^[[:space:]]*$/d' menu.txt > menu_without_blank.txt #
+  sed -n '/Category: Desserts/,/Status:/p' menu.txt > dessert_section.txt #
+  sed -e "/Category: Main Course/a Today's Special Available" -e '/^Status: Closed$/c Status: Open' -e '/^[[:space:]]*$/d' menu.txt > final_menu.txt #
+) #

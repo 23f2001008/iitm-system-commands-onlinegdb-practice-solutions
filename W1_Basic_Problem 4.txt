@@ -1,0 +1,8 @@
+#!/bin/bash
+mkdir -p DeploymentServer/{scripts,config} #
+echo "Production Deployment Environment" > DeploymentServer/README.txt #
+touch DeploymentServer/scripts/{deploy,rollback,backup,monitor,cleanup}.sh #
+touch DeploymentServer/config/{production,staging}.conf #
+chmod 755 DeploymentServer/scripts/*.sh #
+chmod 600 DeploymentServer/config/*.conf #
+chmod 644 DeploymentServer/README.txt #

@@ -1,0 +1,6 @@
+#!/bin/bash
+mkdir -p TrainingPortal/submissions #
+echo "Welcome to Linux Training" > TrainingPortal/announcements.txt #
+echo "Week 1: Linux Basics" > TrainingPortal/schedule.txt #
+echo "Week 2: Shell Scripting" >> TrainingPortal/schedule.txt #
+touch TrainingPortal/submissions/student{1..20}.txt #

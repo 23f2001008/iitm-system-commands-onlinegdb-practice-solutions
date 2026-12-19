@@ -1,0 +1,8 @@
+#!/bin/bash
+mkdir -p HospitalRecords/{patients,reports} #
+touch HospitalRecords/patients/patient{1..5}.txt #
+touch HospitalRecords/reports/report{1..5}.txt #
+echo "Authorized Staff Only" > HospitalRecords/instructions.txt #
+chmod 600 HospitalRecords/patients/patient{1..5}.txt #
+chmod 640 HospitalRecords/reports/report{1..5}.txt #
+chmod 644 HospitalRecords/instructions.txt #
